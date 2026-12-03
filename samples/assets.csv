@@ -1,0 +1,8 @@
+hostname,vendor,product,version,internet_facing,criticality
+vpn-gw01,Citrix,NetScaler ADC,13.1-48.47,yes,critical
+mft01,Progress,MOVEit Transfer,2023.0.0,yes,high
+app02,Apache,Log4j,2.14.1,no,medium
+fw-edge01,Palo Alto Networks,PAN-OS,11.1.0,yes,critical
+ws-fin-07,Microsoft,Windows,10 22H2,no,medium
+build01,JetBrains,TeamCity,2023.05,no,high
+web01,Nginx,nginx,1.24.0,yes,high

@@ -1,0 +1,20 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install pytest
+      - run: python -m pytest -q
+      - name: Sample run (exit 2 = P1 findings, expected)
+        run: |
+          set +e
+          python kevwatch.py --kev samples/kev_sample.json --epss samples/epss_sample.json --assets samples/assets.csv --today 2026-12-03 --report out/report.md
+          test "$?" -eq 2
